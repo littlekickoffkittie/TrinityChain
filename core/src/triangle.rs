@@ -113,3 +113,93 @@ impl Triangle {
         ]
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Tests for Point struct
+    #[test]
+    fn test_point_distance() {
+        let p1 = Point { x: 0.0, y: 0.0, z: None };
+        let p2 = Point { x: 3.0, y: 4.0, z: None };
+        assert_eq!(p1.distance_to(&p2), 5.0);
+    }
+
+    #[test]
+    fn test_point_midpoint() {
+        let p1 = Point { x: 0.0, y: 0.0, z: Some(0.0) };
+        let p2 = Point { x: 10.0, y: 20.0, z: Some(30.0) };
+        let midpoint = p1.midpoint(&p2);
+        assert_eq!(midpoint.x, 5.0);
+        assert_eq!(midpoint.y, 10.0);
+        assert_eq!(midpoint.z, Some(15.0));
+    }
+
+    // Tests for Triangle struct
+    #[test]
+    fn test_triangle_area() {
+        let p1 = Point { x: 0.0, y: 0.0, z: None };
+        let p2 = Point { x: 5.0, y: 0.0, z: None };
+        let p3 = Point { x: 2.5, y: 5.0, z: None };
+        let triangle = Triangle::new([p1, p2, p3], 0, None);
+        assert_eq!(triangle.area(), 12.5);
+    }
+
+    #[test]
+    fn test_triangle_perimeter() {
+        let p1 = Point { x: 0.0, y: 0.0, z: None };
+        let p2 = Point { x: 3.0, y: 0.0, z: None };
+        let p3 = Point { x: 0.0, y: 4.0, z: None };
+        let triangle = Triangle::new([p1, p2, p3], 0, None);
+        assert_eq!(triangle.perimeter(), 12.0); // 3 + 4 + 5
+    }
+
+    #[test]
+    fn test_triangle_centroid() {
+        let p1 = Point { x: 0.0, y: 0.0, z: None };
+        let p2 = Point { x: 3.0, y: 0.0, z: None };
+        let p3 = Point { x: 0.0, y: 3.0, z: None };
+        let triangle = Triangle::new([p1, p2, p3], 0, None);
+        let centroid = triangle.centroid();
+        assert_eq!(centroid.x, 1.0);
+        assert_eq!(centroid.y, 1.0);
+        assert_eq!(centroid.z, None);
+    }
+
+    #[test]
+    fn test_triangle_contains_point() {
+        let p1 = Point { x: 0.0, y: 0.0, z: None };
+        let p2 = Point { x: 5.0, y: 0.0, z: None };
+        let p3 = Point { x: 2.5, y: 5.0, z: None };
+        let triangle = Triangle::new([p1, p2, p3], 0, None);
+
+        let inside_point = Point { x: 2.5, y: 2.5, z: None };
+        let outside_point = Point { x: 6.0, y: 1.0, z: None };
+
+        assert!(triangle.contains_point(&inside_point));
+        assert!(!triangle.contains_point(&outside_point));
+    }
+
+    #[test]
+    fn test_sierpinski_subdivide() {
+        let p1 = Point { x: 0.0, y: 0.0, z: None };
+        let p2 = Point { x: 8.0, y: 0.0, z: None };
+        let p3 = Point { x: 4.0, y: 8.0, z: None };
+        let triangle = Triangle::new([p1, p2, p3], 0, None);
+
+        let subdivisions = triangle.sierpinski_subdivide();
+        assert_eq!(subdivisions.len(), 3);
+
+        // Check subdivision level
+        for sub_triangle in &subdivisions {
+            assert_eq!(sub_triangle.subdivision_level, 1);
+        }
+
+        // Check area (each sub-triangle should have 1/4 of the original area)
+        let original_area = triangle.area();
+        for sub_triangle in &subdivisions {
+            assert!((sub_triangle.area() - original_area / 4.0).abs() < 1e-9);
+        }
+    }
+}
