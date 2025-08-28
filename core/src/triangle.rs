@@ -1,3 +1,4 @@
+use std::time::{SystemTime, UNIX_EPOCH};
 // This file will contain the geometric primitives like Point and Triangle.
 
 // Placeholder types to make the code compile.
@@ -49,7 +50,7 @@ impl Triangle {
     pub fn new(vertices: [Point; 3], subdivision_level: u8, parent: Option<TriangleId>) -> Self {
         Self {
             vertices,
-            id: 0, // Placeholder ID
+            id: SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs(), // Placeholder ID
             owner: None,
             subdivision_level,
             parent,

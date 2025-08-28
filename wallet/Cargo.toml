@@ -5,3 +5,9 @@ edition = "2021"
 
 [dependencies]
 trinitychain-core = { path = "../core" }
+
+# Dependencies for HD keys and encryption (commented out as they are placeholders)
+# bip39 = "1.0.1"
+# hmac = "0.12.1"
+# sha2 = "0.10.6"
+# aes-gcm = "0.10.0"

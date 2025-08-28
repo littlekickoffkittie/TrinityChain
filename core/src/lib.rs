@@ -1,1 +1,10 @@
 pub mod triangle;
+pub mod fractal;
+pub mod chain;
+pub mod consensus;
+pub mod merkle;
+pub mod zkproofs;
+pub mod transactions;
+pub mod tokenomics;
+pub mod storage;
+pub mod validation;
